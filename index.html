@@ -9,14 +9,86 @@
 <body>
   <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
 
-  <!-- Shown only when no photo is embedded yet -->
+  <!-- Kept outside #welcome so Upload Photo works reliably across all browsers -->
+  <input id="picker" type="file" accept="image/*" hidden />
+
+  <!-- Shown only when no photo is loaded yet -->
   <div id="welcome" hidden>
     <h1>Animated ASCII Portrait</h1>
     <p>Turn any photo into a living, breathing portrait made of characters.<br />
        Your photo stays on your computer: nothing is uploaded.</p>
-    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
+    <label class="button" for="picker">Choose a photo</label>
     <p class="small">or drop one anywhere on this page</p>
   </div>
+
+  <!-- Collapsible Controls HUD -->
+  <button id="hud-toggle" type="button" aria-expanded="false" hidden>Controls</button>
+  <aside id="hud" hidden aria-label="Portrait controls">
+    <div class="hud-header">
+      <span>ASCII Studio</span>
+      <button id="hud-close" type="button" title="Hide controls (H)">&#10005;</button>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-upload" type="button">Upload Photo</button>
+      <button id="btn-calib" type="button" title="Shortcut: C">Calibrate Eyes</button>
+      <button id="btn-replay" type="button" title="Shortcut: R">Replay</button>
+      <button id="btn-debug" type="button" title="Shortcut: D">Overlay</button>
+    </div>
+
+    <div class="hud-exports">
+      <button id="btn-png" class="primary" type="button" title="Shortcut: S">Download PNG</button>
+      <button id="btn-video" class="primary" type="button" title="Shortcut: V">Record 6s Video</button>
+    </div>
+
+    <div class="hud-group">
+      <label for="sel-theme">Theme</label>
+      <select id="sel-theme">
+        <option value="dark">Dark (Photo Color)</option>
+        <option value="paper">Paper (Light Mode)</option>
+        <option value="matrix">Matrix Green</option>
+        <option value="cyberpunk">Cyberpunk Neon</option>
+        <option value="amber">Amber CRT</option>
+        <option value="blueprint">Blueprint</option>
+      </select>
+    </div>
+
+    <div class="hud-group">
+      <label for="sel-ramp">Character Set</label>
+      <select id="sel-ramp">
+        <option value="classic">Classic ASCII</option>
+        <option value="binary">Binary (01)</option>
+        <option value="blocks">Block Shading</option>
+        <option value="detailed">High-Contrast Detailed</option>
+      </select>
+    </div>
+
+    <div class="hud-slider">
+      <div class="hud-row">
+        <label for="rng-size">Character Size</label>
+        <span id="val-size">9.5px</span>
+      </div>
+      <input id="rng-size" type="range" min="6" max="15" step="0.5" value="9.5" />
+    </div>
+
+    <div class="hud-slider">
+      <div class="hud-row">
+        <label for="rng-glow">Glow</label>
+        <span id="val-glow">60%</span>
+      </div>
+      <input id="rng-glow" type="range" min="0" max="1" step="0.05" value="0.6" />
+    </div>
+
+    <div class="hud-slider">
+      <div class="hud-row">
+        <label for="rng-wind">Hair Wind</label>
+        <span id="val-wind">1.0x</span>
+      </div>
+      <input id="rng-wind" type="range" min="0" max="2.5" step="0.1" value="1" />
+    </div>
+
+    <p class="hud-hint">Keys: <b>C</b> eyes &middot; <b>T</b> theme &middot; <b>S</b> PNG &middot; <b>V</b> video &middot; <b>H</b> HUD</p>
+  </aside>
 
   <div id="toast" hidden></div>
 
